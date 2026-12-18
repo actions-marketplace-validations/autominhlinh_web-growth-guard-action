@@ -8,9 +8,13 @@ Catch an accidental `noindex`, a canonical change or a missing translation link 
 
 ## Add a check
 
-On a standard Ubuntu runner with Python 3.11 or newer, check out your repository, build the HTML and add this step. For reproducible builds replace `main` with a reviewed full commit SHA. The example repository shows a pinned workflow.
+Action **v1.0.0** uses Web Growth Guard **0.7.1**. These versions are independent. The action is free to use. Your GitHub Actions plan governs runner usage.
+
+Save this as `.github/workflows/snapshot.yml` for a repository containing `export/` and `policy/audit.json`. If you generate HTML in CI, build it after checkout and before the check. Use Ubuntu with Python 3.11 or newer. For reproducible builds, replace `v1.0.0` with the reviewed full commit SHA from the [release](https://github.com/autominhlinh/web-growth-guard-action/releases/tag/v1.0.0).
 
 ```yaml
+name: Check saved HTML
+on: [push, pull_request]
 permissions:
   contents: read
 jobs:
@@ -21,7 +25,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: autominhlinh/web-growth-guard-action@main
+      - uses: autominhlinh/web-growth-guard-action@v1.0.0
         id: seo
         with:
           snapshot: export
@@ -61,4 +65,12 @@ The action downloads the 0.7.1 wheel from files.pythonhosted.org and checks SHA-
 
 A passing check covers the manifest only. It cannot prove search rankings, HTTP headers, page rendering or indexing. See [the source project](https://github.com/autominhlinh/web-growth-guard) for other workflows.
 
-MIT licensed. The status badge above describes this repository’s tests. For a badge of your site, link to the workflow that actually runs in your own repository.
+The action does not transmit your HTML or baseline to the maintainer. The wheel host receives a normal download request from your runner. GitHub processes workflow logs and summaries under your repository settings. Only check exports you are authorized to use. Use a trusted runner and keep secrets out of untrusted builds.
+
+## License and technical feedback
+
+The [MIT license](https://github.com/autominhlinh/web-growth-guard-action/blob/v1.0.0/LICENSE) governs use of the action between the maintainer and each end user. The [engine](https://github.com/autominhlinh/web-growth-guard/tree/v0.7.1) has its own MIT license.
+
+[Report a reproducible technical issue](https://github.com/autominhlinh/web-growth-guard-action/issues/new) with the action version, runner, expected decision and a minimal fictional example. Issues are public. Omit private URLs, real exports, credentials and raw logs. For GitHub platform problems use [GitHub Support](https://support.github.com/).
+
+The test badge describes this repository. [Create a badge for your own workflow](https://github.com/autominhlinh/web-growth-guard-examples/blob/main/BADGES.md).
