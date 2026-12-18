@@ -1,0 +1,34 @@
+name: Web Growth Guard Snapshot Gate
+description: Compare saved HTML against a reviewed SEO baseline and catch canonical, hreflang and noindex regressions.
+branding:
+  icon: shield
+  color: green
+inputs:
+  snapshot:
+    description: Workspace-relative folder containing manifest.json and the candidate HTML
+    required: true
+  baseline:
+    description: Workspace-relative reviewed audit JSON outside the snapshot
+    required: true
+outputs:
+  decision:
+    description: CLEAR, REVIEW, BLOCK or ERROR
+    value: ${{ steps.gate.outputs.decision }}
+  added:
+    description: Number of new findings, omitted on ERROR
+    value: ${{ steps.gate.outputs.added }}
+  errors:
+    description: Number of current blocking findings, omitted on ERROR
+    value: ${{ steps.gate.outputs.errors }}
+  codes:
+    description: Comma-separated codes of new or blocking findings
+    value: ${{ steps.gate.outputs.codes }}
+runs:
+  using: composite
+  steps:
+    - id: gate
+      shell: bash
+      env:
+        WGG_SNAPSHOT: ${{ inputs.snapshot }}
+        WGG_BASELINE: ${{ inputs.baseline }}
+      run: python3 -I -B "$GITHUB_ACTION_PATH/gate.py"

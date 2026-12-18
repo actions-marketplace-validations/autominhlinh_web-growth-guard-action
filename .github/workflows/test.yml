@@ -1,0 +1,53 @@
+name: Snapshot gate tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Create a fictional export and its reviewed audit
+        run: python3 -I -B tests/prepare.py
+      - id: clean
+        uses: ./
+        with:
+          snapshot: candidate
+          baseline: audit.json
+      - name: Introduce a noindex regression in the temporary checkout
+        run: sed -i 's|</head>|<meta name="robots" content="noindex"></head>|' candidate/index.html
+      - id: block
+        uses: ./
+        continue-on-error: true
+        with:
+          snapshot: candidate
+          baseline: audit.json
+      - id: reject
+        uses: ./
+        continue-on-error: true
+        with:
+          snapshot: candidate
+          baseline: candidate/manifest.json
+      - name: Assert all three outcomes
+        env:
+          CLEAN: ${{ steps.clean.outputs.decision }}
+          BLOCK: ${{ steps.block.outputs.decision }}
+          CODES: ${{ steps.block.outputs.codes }}
+          BLOCK_STATUS: ${{ steps.block.outcome }}
+          BAD_INPUT: ${{ steps.reject.outputs.decision }}
+          BAD_STATUS: ${{ steps.reject.outcome }}
+        run: |
+          test "$CLEAN" = CLEAR
+          test "$BLOCK" = BLOCK
+          test "$CODES" = NOINDEX
+          test "$BLOCK_STATUS" = failure
+          test "$BAD_INPUT" = ERROR
+          test "$BAD_STATUS" = failure
+          echo "Verified CLEAR, BLOCK (NOINDEX) and ERROR"
