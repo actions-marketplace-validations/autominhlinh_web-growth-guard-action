@@ -6,6 +6,12 @@ Catch an accidental `noindex`, a canonical change or a missing translation link 
 
 **[GitHub Marketplace](https://github.com/marketplace/actions/web-growth-guard-snapshot-gate)** · **[Try the three examples](https://github.com/autominhlinh/web-growth-guard-examples)** · [Browser tools](https://autominhlinh.github.io/web-growth-guard/) · [Tiếng Việt](https://autominhlinh.github.io/web-growth-guard/vi/)
 
+## Try a regression before you install
+
+Pick a saved export, inspect the line that breaks the check and replay the repair. Each guide includes a downloadable workflow pinned to the v1.0.0 commit.
+
+[Catch noindex in WordPress](https://autominhlinh.github.io/web-growth-guard/noindex-github-actions/) · [Check a Next.js canonical](https://autominhlinh.github.io/web-growth-guard/canonical-github-actions/) · [Test hreflang return links](https://autominhlinh.github.io/web-growth-guard/hreflang-github-actions/)
+
 ## Add a check
 
 Action **v1.0.0** uses Web Growth Guard **0.7.1**. These versions are independent. The action is free to use. Your GitHub Actions plan governs runner usage.
