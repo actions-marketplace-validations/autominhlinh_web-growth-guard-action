@@ -4,7 +4,7 @@
 
 Catch an accidental `noindex`, a canonical change or a missing translation link in exported HTML before you merge. This composite action compares local files with a reviewed Web Growth Guard audit. It does not crawl your site or deploy anything.
 
-**[Try the three examples](https://github.com/autominhlinh/web-growth-guard-examples)** · [Browser tools](https://autominhlinh.github.io/web-growth-guard/) · [Tiếng Việt](https://autominhlinh.github.io/web-growth-guard/vi/)
+**[GitHub Marketplace](https://github.com/marketplace/actions/web-growth-guard-snapshot-gate)** · **[Try the three examples](https://github.com/autominhlinh/web-growth-guard-examples)** · [Browser tools](https://autominhlinh.github.io/web-growth-guard/) · [Tiếng Việt](https://autominhlinh.github.io/web-growth-guard/vi/)
 
 ## Add a check
 
