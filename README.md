@@ -12,6 +12,8 @@ Pick a saved export, inspect the line that breaks the check and replay the repai
 
 [Catch noindex in WordPress](https://autominhlinh.github.io/web-growth-guard/noindex-github-actions/) · [Check a Next.js canonical](https://autominhlinh.github.io/web-growth-guard/canonical-github-actions/) · [Test hreflang return links](https://autominhlinh.github.io/web-growth-guard/hreflang-github-actions/)
 
+For a quick check before opening a pull request, [try the same HTML in VS Code](https://marketplace.visualstudio.com/items?itemName=autominhlinh.web-growth-guard). The editor checks the current file. The Action compares the export with your reviewed baseline.
+
 ## Add a check
 
 Action **v1.0.0** uses Web Growth Guard **0.7.1**. These versions are independent. The action is free to use. Your GitHub Actions plan governs runner usage.
