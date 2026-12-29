@@ -18,7 +18,7 @@ For a quick check before opening a pull request, [try the same HTML in VS Code](
 
 Action **v1.0.0** uses Web Growth Guard **0.7.1**. These versions are independent. The action is free to use. Your GitHub Actions plan governs runner usage.
 
-Save this as `.github/workflows/snapshot.yml` for a repository containing `export/` and `policy/audit.json`. If you generate HTML in CI, build it after checkout and before the check. Use Ubuntu with Python 3.11 or newer. For reproducible builds, replace `v1.0.0` with the reviewed full commit SHA from the [release](https://github.com/autominhlinh/web-growth-guard-action/releases/tag/v1.0.0).
+Save this as `.github/workflows/snapshot.yml` for a repository containing `export/` and `policy/audit.json`. If you generate HTML in CI, build it after checkout and before the check. Use Ubuntu with Python 3.11 or newer. The example pins the full commit SHA of the [release](https://github.com/autominhlinh/web-growth-guard-action/releases/tag/v1.0.0).
 
 ```yaml
 name: Check saved HTML
@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: autominhlinh/web-growth-guard-action@v1.0.0
+      - uses: autominhlinh/web-growth-guard-action@4c742053ab3b3aa72a6c0d4a0d4575472b03f677 # v1.0.0
         id: seo
         with:
           snapshot: export
@@ -82,3 +82,5 @@ The [MIT license](https://github.com/autominhlinh/web-growth-guard-action/blob/v
 [Report a reproducible technical issue](https://github.com/autominhlinh/web-growth-guard-action/issues/new) with the action version, runner, expected decision and a minimal fictional example. Issues are public. Omit private URLs, real exports, credentials and raw logs. For GitHub platform problems use [GitHub Support](https://support.github.com/).
 
 The test badge describes this repository. [Create a badge for your own workflow](https://github.com/autominhlinh/web-growth-guard-examples/blob/main/BADGES.md).
+
+[Contribute a check](CONTRIBUTING.md)
